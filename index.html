@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kombra Group | Systems That Work. Ventures That Last.</title>
-<meta name="description" content="Kombra Group is an AI-powered venture studio and enterprise systems consulting practice. Parent company of Purpose Built Compliance, Heritage Vault, Purpose Built Press, and Name It First.">
-<meta property="og:title" content="Kombra Group — Systems That Work. Ventures That Last.">
-<meta property="og:description" content="Venture studio &amp; enterprise systems architecture. Parent operating company of Purpose Built Compliance, Heritage Vault, Purpose Built Press, and Name It First.">
+<title>Kombra Group | Systems Architecture, AI Governance &amp; Advisory</title>
+<meta name="description" content="Kombra Group, Inc. is an enterprise systems consulting, AI governance, and executive advisory practice led by Michelle Bangura.">
+<meta property="og:title" content="Kombra Group — Public Sector Systems Architecture, AI Governance &amp; Advisory">
+<meta property="og:description" content="Public sector modernization, enterprise architecture, AI governance, and executive advisory led by Michelle Bangura.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kombragroup.com">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kombragroup.com/">
+<link rel="preload" href="/assets/fonts/DMSans-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -31,18 +32,19 @@
   --text-muted:#8F95A0;
   --teal:#2D6A5E;
   --teal-light:#3FA894;
-  --font-display:'DM Serif Display',Georgia,serif;
-  --font-body:'Instrument Sans',-apple-system,BlinkMacSystemFont,sans-serif;
-  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-body:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --shadow-sm:0 2px 8px rgba(0,0,0,0.06);
   --shadow-md:0 12px 32px rgba(11,19,34,0.08);
   --shadow-lg:0 20px 48px rgba(11,19,34,0.14);
 }
 html{scroll-behavior:smooth}
 body{font-family:var(--font-body);color:var(--charcoal);background:var(--warm-white);line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(198,125,58,0.28);color:var(--navy-dark)}
 
 /* NAVIGATION */
-nav{
+body>nav{
   position:fixed;top:0;left:0;right:0;z-index:1000;
   background:rgba(11,19,34,0.94);
   backdrop-filter:blur(16px);
@@ -57,7 +59,8 @@ nav{
   color:#ffffff;
   text-decoration:none;
   letter-spacing:0.02em;
-  display:flex;align-items:center;gap:4px;
+  min-height:44px;
+  display:inline-flex;align-items:center;gap:4px;
 }
 .nav-mark span{color:var(--copper);font-style:italic}
 .nav-mark .tag{
@@ -72,17 +75,20 @@ nav{
   letter-spacing:0.08em;
   text-transform:uppercase;
 }
-.nav-links{display:flex;gap:1.8rem;list-style:none;align-items:center}
+.nav-links{display:flex;gap:1.1rem;list-style:none;align-items:center}
 .nav-links a{
-  font-family:var(--font-mono);
-  font-size:0.75rem;
-  font-weight:500;
-  text-transform:uppercase;
-  letter-spacing:1.5px;
-  color:rgba(255,255,255,0.65);
+  font-family:var(--font-body);
+  font-size:0.86rem;
+  font-weight:600;
+  color:rgba(255,255,255,0.78);
   text-decoration:none;
   transition:all .2s;
-  padding:6px 0;
+  padding:8px 8px;
+  min-height:44px;
+  min-width:44px;
+  justify-content:center;
+  display:inline-flex;align-items:center;
+  white-space:nowrap;
   position:relative;
 }
 .nav-links a:hover,.nav-links a.active{color:var(--copper-light)}
@@ -92,16 +98,17 @@ nav{
   height:2px;background:var(--copper);
 }
 .nav-cta{
-  font-family:var(--font-mono);
-  font-size:0.72rem;
-  font-weight:600;
-  text-transform:uppercase;
-  letter-spacing:1.5px;
+  font-family:var(--font-body);
+  font-size:0.86rem;
+  font-weight:700;
   color:var(--navy-dark);
   background:linear-gradient(135deg,var(--copper) 0%,var(--copper-light) 100%);
-  padding:0.6rem 1.4rem;
+  padding:0 1.25rem;
+  min-height:44px;
+  display:inline-flex;align-items:center;
   border-radius:4px;
   text-decoration:none;
+  white-space:nowrap;
   transition:all .2s;
   box-shadow:0 4px 14px rgba(198,125,58,0.25);
 }
@@ -109,12 +116,12 @@ nav{
   transform:translateY(-1px);
   box-shadow:0 6px 20px rgba(198,125,58,0.4);
 }
-.menu-btn{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.menu-btn{display:none;background:none;border:none;cursor:pointer;padding:10px;min-width:44px;min-height:44px}
 .menu-btn span{display:block;width:24px;height:2px;background:#ffffff;margin:6px 0;transition:.3s}
 
 /* LAYOUT & PAGES */
-.page{display:none}
-.page.active{display:block}
+.js .page{display:none}
+.js .page.active{display:block}
 section{padding:5.5rem 1.75rem}
 .container{max-width:1120px;margin:0 auto}
 
@@ -202,16 +209,17 @@ section{padding:5.5rem 1.75rem}
 }
 .hero-cta-group{display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center;margin-bottom:3.5rem}
 .btn-primary{
-  font-family:var(--font-mono);
-  font-size:0.8rem;
-  font-weight:600;
-  text-transform:uppercase;
-  letter-spacing:1px;
+  font-family:var(--font-body);
+  font-size:0.95rem;
+  font-weight:700;
   color:var(--navy-dark);
   background:linear-gradient(135deg,var(--copper) 0%,var(--copper-light) 100%);
-  padding:0.9rem 2rem;
+  padding:0 1.75rem;
+  min-height:48px;
+  display:inline-flex;align-items:center;
   border-radius:4px;
   text-decoration:none;
+  white-space:nowrap;
   transition:all .2s;
   box-shadow:0 6px 20px rgba(198,125,58,0.3);
   border:none;cursor:pointer;
@@ -221,16 +229,17 @@ section{padding:5.5rem 1.75rem}
   box-shadow:0 10px 28px rgba(198,125,58,0.45);
 }
 .btn-outline{
-  font-family:var(--font-mono);
-  font-size:0.8rem;
+  font-family:var(--font-body);
+  font-size:0.95rem;
   font-weight:600;
-  text-transform:uppercase;
-  letter-spacing:1px;
   color:#ffffff;
-  border:1px solid rgba(255,255,255,0.25);
-  padding:0.9rem 2rem;
+  border:1px solid rgba(255,255,255,0.32);
+  padding:0 1.75rem;
+  min-height:48px;
+  display:inline-flex;align-items:center;
   border-radius:4px;
   text-decoration:none;
+  white-space:nowrap;
   transition:all .2s;
   background:transparent;cursor:pointer;
 }
@@ -485,6 +494,13 @@ section{padding:5.5rem 1.75rem}
   border-radius:4px;
 }
 
+
+/* CEO PORTRAIT (MBG_HEADSHOTS) */
+.ceo-card{margin:0 0 1.5rem;border:1px solid rgba(0,0,0,.12);border-radius:6px;overflow:hidden;background:var(--cream)}
+.ceo-card img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top center}
+.ceo-card figcaption{padding:.9rem 1.1rem;font-size:.95rem;line-height:1.4;color:var(--charcoal)}
+.ceo-card figcaption strong{display:block;font-size:1.05rem;color:var(--navy)}
+
 /* ABOUT SECTION */
 .about-split{
   display:grid;grid-template-columns:1.2fr 0.8fr;gap:3.5rem;align-items:start;
@@ -604,11 +620,15 @@ footer{
 }
 .footer-col ul{list-style:none}
 .footer-col ul li{margin-bottom:0.6rem}
+.service-card .back{display:inline-flex;align-items:center;min-height:44px;color:var(--copper-text,#8A4B17);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.contact-item a{display:inline-flex;align-items:center;min-height:44px}
+.about-text a{display:inline-flex;align-items:center;min-height:44px}
 .footer-col ul a{
-  color:rgba(255,255,255,0.65);
+  color:rgba(255,255,255,0.75);
   text-decoration:none;
-  font-size:0.85rem;
+  font-size:0.88rem;
   transition:color .2s;
+  display:inline-flex;align-items:center;min-height:44px;
 }
 .footer-col ul a:hover{color:var(--copper-light)}
 .footer-bottom{
@@ -628,56 +648,98 @@ footer{
   section{padding:4rem 1.25rem}
   .hero-section{min-height:auto;padding-top:100px;padding-bottom:3.5rem}
 }
+/* Launch wave 2 (2026-10-30): skip link, focus, collection cards */
+.skip{position:absolute;left:12px;top:-48px;background:var(--navy-dark);color:#fff;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;z-index:2000}
+.skip:focus{top:12px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+ul.venture-meta{list-style:none}
+ul.venture-meta li{margin-bottom:4px}
+.venture-coll{font-family:var(--font-mono);font-size:0.7rem;color:var(--warm-gray);font-weight:600;text-transform:uppercase;letter-spacing:1px}
+@media(max-width:900px){
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--navy-dark);padding:2rem;gap:1.25rem;box-shadow:0 12px 32px rgba(0,0,0,0.5);border-bottom:1px solid rgba(212,175,55,0.2)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+/* Kombra Group family bar */
+.kf-bar{background:var(--kf-bg);color:var(--kf-fg);border-top:1px solid var(--kf-rule);font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;line-height:1.5}
+.kf-inner{max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.kf-mark{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:18px;letter-spacing:.01em;color:var(--kf-fg);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.kf-mark span{color:var(--kf-accent)}
+.kf-line{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;letter-spacing:.02em;color:var(--kf-muted)}
+.kf-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-left:auto}
+.kf-links a{color:var(--kf-muted);text-decoration:underline;text-underline-offset:3px;padding:6px 8px;min-height:44px;min-width:44px;justify-content:center;display:inline-flex;align-items:center}
+.kf-links a:hover{color:var(--kf-fg)}
+.kf-bar a:focus-visible{outline:3px solid var(--kf-accent);outline-offset:2px}
+.kf-copy{color:var(--kf-muted);font-size:12px}
+@media (max-width:380px){.kf-inner{padding:16px}.kf-links{margin-left:0}}
+@media (max-width:1120px){ .nav-mark .tag{display:none} }
+/* Public-sector credentials section (Q1319 / Q1273 self-service framing) */
+.cred-section{background:var(--warm-white);border-top:1px solid rgba(212,197,169,0.45);padding:5.5rem 1.75rem}
+.cred-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:2rem;align-items:start}
+.cred-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.9rem;margin:1.5rem 0}
+.cred-metric{background:#ffffff;border:1px solid rgba(212,197,169,0.55);border-radius:8px;padding:1rem;box-shadow:var(--shadow-sm)}
+.cred-metric strong{display:block;font-family:var(--font-display);font-size:1.75rem;color:var(--navy-dark);line-height:1.1;font-weight:600}
+.cred-metric span{display:block;font-family:var(--font-mono);font-size:0.7rem;color:var(--warm-gray);text-transform:uppercase;letter-spacing:0.06em;margin-top:0.35rem}
+.cred-pills{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem}
+.cred-pill{font-family:var(--font-mono);font-size:0.74rem;color:var(--navy);background:var(--cream);border:1px solid rgba(198,125,58,0.3);border-radius:999px;padding:0.35rem 0.75rem}
+.cred-panel{background:var(--navy-dark);color:#ffffff;padding:2rem;border-radius:12px;border:1px solid rgba(212,175,55,0.28);box-shadow:var(--shadow-md)}
+.cred-panel h3{font-family:var(--font-display);font-size:1.55rem;font-weight:400;color:var(--cream);margin-bottom:0.75rem;line-height:1.25}
+.cred-panel p{font-size:0.94rem;color:rgba(255,255,255,0.82);line-height:1.65;margin-bottom:1.15rem}
+.cred-panel .cred-note{font-family:var(--font-mono);font-size:0.74rem;color:var(--sand);margin-bottom:1.35rem}
+.cred-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0.75rem 1.4rem;border-radius:4px;background:linear-gradient(135deg,var(--copper) 0%,var(--copper-light) 100%);color:var(--navy-dark);font-family:var(--font-body);font-size:0.92rem;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.cred-link:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(198,125,58,0.4)}
+.cred-banner{margin-top:2.5rem;background:var(--navy-dark);color:#ffffff;border-radius:12px;padding:2rem;border:1px solid rgba(212,175,55,0.28);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem}
+.cred-banner h3{font-family:var(--font-display);font-size:1.55rem;font-weight:400;color:var(--cream);margin-bottom:0.45rem}
+.cred-banner p{color:rgba(255,255,255,0.8);font-size:0.94rem;max-width:60ch}
+@media(max-width:900px){.cred-grid{grid-template-columns:1fr}.cred-section{padding:4rem 1.25rem}}
+@media(max-width:520px){.cred-metrics{grid-template-columns:1fr}.cred-link{width:100%}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <!-- NAVIGATION -->
-<nav>
-  <a href="javascript:void(0)" class="nav-mark" onclick="event.preventDefault();showPage('home')">
+<nav aria-label="Main">
+  <a href="#home" class="nav-mark" data-page="home">
     kombra<span>group</span>
-    <span class="tag">Venture Studio</span>
+    <span class="tag">Public Sector Systems</span>
   </a>
-  <ul class="nav-links">
-    <li><a href="javascript:void(0)" onclick="event.preventDefault();showPage('home')" class="active" id="nav-home">Home</a></li>
-    <li><a href="javascript:void(0)" onclick="event.preventDefault();showPage('ventures')" id="nav-ventures">Live Ventures</a></li>
-    <li><a href="javascript:void(0)" onclick="event.preventDefault();showPage('services')" id="nav-services">Advisory</a></li>
-    <li><a href="javascript:void(0)" onclick="event.preventDefault();showPage('work')" id="nav-work">Track Record</a></li>
-    <li><a href="javascript:void(0)" onclick="event.preventDefault();showPage('about')" id="nav-about">About</a></li>
-    <li><a href="javascript:void(0)" onclick="event.preventDefault();showPage('contact')" id="nav-contact">Contact</a></li>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#home" data-page="home" class="active" id="nav-home">Home</a></li>
+    <li><a href="/ventures/" id="nav-ventures">Venture studio</a></li>
+    <li><a href="#services" data-page="services" id="nav-services">Advisory</a></li>
+    <li><a href="#work" data-page="work" id="nav-work">Track Record</a></li>
+    <li><a href="#about" data-page="about" id="nav-about">About</a></li>
+    <li><a href="#contact" data-page="contact" id="nav-contact">Contact</a></li>
   </ul>
-  <a href="javascript:void(0)" class="nav-cta" onclick="event.preventDefault();showPage('contact')">Connect &rarr;</a>
-  <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+  <a href="#contact" class="nav-cta" data-page="contact">Connect &rarr;</a>
+  <button class="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- ========================================================================= -->
 <!-- 1. HOME PAGE -->
 <!-- ========================================================================= -->
+<main id="main">
 <div class="page active" id="page-home">
   <!-- HERO -->
   <section class="hero-section">
     <div class="container">
       <div class="hero-badge">
         <span class="dot"></span>
-        <span>Delaware C-Corp &bull; AI-Powered Venture Studio &bull; Systems Architecture</span>
+        <span>Delaware C-Corp &bull; SAM.gov Registered &bull; Enterprise &amp; Public Sector Architecture</span>
       </div>
 
-      <h1>We build systems that work.<br>We build businesses that <em>last</em>.</h1>
+      <h1>Public sector &amp; enterprise systems<br>that <em>work</em>.</h1>
       
       <p class="lead">
-        Kombra Group is an enterprise systems consulting practice and autonomous venture studio. We diagnose and fix mission-critical operational architecture for clients &mdash; and we build our own category-defining commercial ventures using the exact same operational discipline.
+        Led by Founder &amp; CEO Michelle Bangura, Kombra Group, Inc. is an enterprise systems architecture and AI governance practice advising boards, agencies, and complex operating organizations on modernization, program rescue, and capture.
       </p>
 
       <div class="hero-cta-group">
-        <button class="btn-primary" onclick="showPage('ventures')">Explore Live Ventures &rarr;</button>
-        <button class="btn-outline" onclick="showPage('services')">Enterprise Advisory &rarr;</button>
+        <a class="btn-primary" href="#contact" data-page="contact">Start a conversation &rarr;</a>
+        <a class="btn-outline" href="#services" data-page="services">Executive &amp; Board Advisory &rarr;</a>
       </div>
 
       <div class="hero-stats">
-        <div class="stat-item">
-          <div class="stat-val">4</div>
-          <div class="stat-lbl">Live Commercial Ventures In-Market</div>
-        </div>
         <div class="stat-item">
           <div class="stat-val">$500M+</div>
           <div class="stat-lbl">Capital Programs Delivered &amp; Modernized</div>
@@ -694,281 +756,79 @@ footer{
     </div>
   </section>
 
-  <!-- LIVE VENTURES SHOWCASE -->
+  <!-- EXECUTIVE & PUBLIC SECTOR WORK (ventures separated to /ventures/) -->
   <section style="background:var(--cream);padding:6rem 1.75rem">
     <div class="container">
-      <div class="section-label">Commercial Portfolio</div>
-      <h2 class="section-title">The Four Live Ventures of Kombra Group</h2>
+      <div class="section-label">What we do</div>
+      <h2 class="section-title">Enterprise &amp; public sector systems, from boardroom architecture to delivery.</h2>
       <p class="section-intro">
-        Every consulting engagement reveals systemic operational failures across industries. Rather than solving them once, we build dedicated commercial ventures that solve them permanently at national scale.
+        Modernization, program turnaround, AI governance, and capture strategy for boards, agencies, and high-stakes enterprises.
       </p>
-
-      <div class="venture-grid">
-        <!-- VENTURE 1: PURPOSE BUILT COMPLIANCE -->
-        <div class="venture-card">
-          <div>
-            <div class="venture-header">
-              <span class="venture-badge lms">Live Venture &bull; Accredited LMS</span>
-              <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--gold-dim);font-weight:600">CE &bull; REGULATORY</span>
-            </div>
-            <h3>Purpose Built Compliance</h3>
-            <p class="subtitle">purposebuiltcompliance.com</p>
-            <p class="desc">
-              State-mandated continuing education and court-ordered compliance LMS. Delivers accredited online courses with timed seat-time enforcement, interactive branching scenarios, formative mastery checks, and 24/7 verifiable cryptographic certificates.
-            </p>
-            <div class="venture-meta">
-              <div><strong>Statutory Mandates:</strong> CA FEHA (SB 1343), TX Family Code § 105.009, FL CAM, NY, IL, PE Ethics, FTC Safeguards</div>
-              <div><strong>Audited Exit:</strong> Instant SHA-256 Verified Certificates &bull; Public Registry</div>
-            </div>
-          </div>
-          <a href="https://purposebuiltcompliance.com" target="_blank" rel="noopener noreferrer" class="venture-link">
-            Visit Purpose Built Compliance &rarr;
-          </a>
+      <div class="service-grid">
+        <div class="service-card">
+          <div class="service-tag">Modernization</div>
+          <h3>Legacy platform transformation</h3>
+          <p>Mission-critical platforms modernized cleanly with clear governance, auditability, and zero resident service disruption.</p>
+          <a class="back" href="#services" data-page="services">See the advisory practice &rarr;</a>
         </div>
-
-        <!-- VENTURE 2: HERITAGE VAULT -->
-        <div class="venture-card">
-          <div>
-            <div class="venture-header">
-              <span class="venture-badge live">Live Venture &bull; Archival Platform</span>
-              <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--teal);font-weight:600">ORAL HISTORY</span>
-            </div>
-            <h3>Heritage Vault</h3>
-            <p class="subtitle">heritagevault.io / purposebuiltlearning</p>
-            <p class="desc">
-              Culturally-specific family storytelling and generational continuity archive. Preserves diaspora memory, indigenous narratives, and multilingual family trees through structured audio recording, fictive kin mapping, and guided oral history inquiry.
-            </p>
-            <div class="venture-meta">
-              <div><strong>Scope:</strong> Multi-generational family tree mapping (180+ people, 61 families)</div>
-              <div><strong>Curriculum:</strong> 26 bilingual cultural identity &amp; oral history titles</div>
-            </div>
-          </div>
-          <a href="https://heritage-vault-kappa.vercel.app" target="_blank" rel="noopener noreferrer" class="venture-link">
-            Explore Heritage Vault &rarr;
-          </a>
+        <div class="service-card">
+          <div class="service-tag">Program Rescue</div>
+          <h3>Stalled programs stabilized</h3>
+          <p>Root-cause operational diagnostics resolving misaligned decision rights, delivery bottlenecks, and technical debt permanently.</p>
+          <a class="back" href="#services" data-page="services">See the advisory practice &rarr;</a>
         </div>
-
-        <!-- VENTURE 3: PURPOSE BUILT PRESS -->
-        <div class="venture-card">
-          <div>
-            <div class="venture-header">
-              <span class="venture-badge live">Live Venture &bull; Publishing House</span>
-              <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--copper);font-weight:600">1,200+ TITLES</span>
-            </div>
-            <h3>Purpose Built Press</h3>
-            <p class="subtitle">purposebuiltpress.com</p>
-            <p class="desc">
-              Clinical research-backed self-knowledge tools &mdash; guided workbooks, reflection journals, and structured conversation frameworks. Designed to produce tangible, signed behavioral agreements across relationships, neurodivergence, family stabilization, and career transitions.
-            </p>
-            <div class="venture-meta">
-              <div><strong>Catalog:</strong> 1,200+ structured non-fiction titles &bull; Modular derivation pipeline</div>
-              <div><strong>Enterprise:</strong> Workforce transition licensing ($13&ndash;$25/seat)</div>
-            </div>
-          </div>
-          <a href="https://www.purposebuiltpress.com" target="_blank" rel="noopener noreferrer" class="venture-link">
-            Visit Purpose Built Press &rarr;
-          </a>
-        </div>
-
-        <!-- VENTURE 4: NAME IT FIRST -->
-        <div class="venture-card">
-          <div>
-            <div class="venture-header">
-              <span class="venture-badge live">Live Venture &bull; Consumer Engine</span>
-              <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--teal);font-weight:600">DISCOVERY &bull; INQUIRY</span>
-            </div>
-            <h3>Name It First</h3>
-            <p class="subtitle">nameitfirst.com</p>
-            <p class="desc">
-              <em>"If you can name it, you can create it."</em> Direct-to-consumer assessment and situational dilemma discovery engine. Matches individuals at complex personal, parenting, or leadership crossroads to the exact structured workbook and cognitive framework they need right now.
-            </p>
-            <div class="venture-meta">
-              <div><strong>Mechanism:</strong> Multi-dimensional diagnostic matching &bull; Situational indexing</div>
-              <div><strong>Consumer Reach:</strong> Conversational inquiry front door for the Kombra library</div>
-            </div>
-          </div>
-          <a href="https://nameitfirst.com" target="_blank" rel="noopener noreferrer" class="venture-link">
-            Visit Name It First &rarr;
-          </a>
-        </div>
-      </div>
-
-      <!-- VENTURE STUDIO THESIS CALLOUT -->
-      <div class="thesis-box">
-        <h3>The Kombra Venture Studio Flywheel</h3>
-        <p class="thesis-lead">
-          We operate on a unified architecture where our enterprise consulting engagements, clinical research, and autonomous publishing pipelines compound on the exact same infrastructure.
-        </p>
-        <div class="thesis-pillars">
-          <div class="thesis-pillar">
-            <h4>1. Clinical &amp; Intellectual IP</h4>
-            <p><strong>Purpose Built Press</strong> builds deep diagnostic frameworks and 1,200+ structured workbooks.</p>
-          </div>
-          <div class="thesis-pillar">
-            <h4>2. Consumer Discovery</h4>
-            <p><strong>Name It First</strong> creates the direct conversational front door matching individuals to solutions.</p>
-          </div>
-          <div class="thesis-pillar">
-            <h4>3. Statutory CE &amp; Court LMS</h4>
-            <p><strong>Purpose Built Compliance</strong> monetizes mandatory continuing education and legal compliance at scale.</p>
-          </div>
-          <div class="thesis-pillar">
-            <h4>4. Generational Continuity</h4>
-            <p><strong>Heritage Vault</strong> anchors cultural wisdom, family narrative archives, and multilingual lineage.</p>
-          </div>
+        <div class="service-card">
+          <div class="service-tag">Board &amp; AI Governance</div>
+          <h3>Risk, oversight &amp; capture</h3>
+          <p>Independent technology oversight, HIPAA/FedRAMP/SOC2 readiness, and winning technical response architecture.</p>
+          <a class="back" href="#work" data-page="work">See track record &rarr;</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CLIENT TRACK RECORD LOGO STRIP -->
-  <section style="padding:4rem 1.75rem;background:#ffffff">
+  <!-- PUBLIC-SECTOR ARCHITECTURE CREDENTIALS & CAPABILITIES (experience & source record; no consulting CTA) -->
+  <section class="cred-section" id="credentials" aria-labelledby="credentials-heading">
     <div class="container">
-      <div class="logo-strip">
-        <p>Enterprise &amp; Public Sector Systems Delivered</p>
-        <div class="logo-grid">
-          <span class="logo-item">NYC Housing Authority</span>
-          <span class="logo-item">NYS Board of Elections</span>
-          <span class="logo-item">CGI</span>
-          <span class="logo-item">MTX Group</span>
-          <span class="logo-item">City of San Diego</span>
-          <span class="logo-item">Health Leads</span>
-          <span class="logo-item">TrueCar</span>
-          <span class="logo-item">Rosland Capital</span>
-          <span class="logo-item">Ametek</span>
-          <span class="logo-item">Accenture / Tquila</span>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ========================================================================= -->
-<!-- 2. VENTURES PAGE -->
-<!-- ========================================================================= -->
-<div class="page" id="page-ventures">
-  <section style="padding-top:120px">
-    <div class="container">
-      <div class="section-label">Autonomous Venture Studio</div>
-      <h2 class="section-title">We don't just advise businesses. We build them.</h2>
-      <p class="section-intro">
-        Kombra Group applies 20 years of enterprise architecture, regulatory mastery, and operational rigor to launch commercial ventures that address recurring market failures &mdash; powered by AI and proven software foundations.
-      </p>
-
-      <div class="thesis-box" style="margin-top:0;margin-bottom:3.5rem">
-        <h3>The Studio Doctrine: "The Profit of Progress"</h3>
-        <p class="thesis-lead">
-          Profitability is the only sustainable engine for long-term human and social impact. We do not build speculative novelties; we build durable, revenue-producing systems that customers pay for on day one.
-        </p>
-        <div class="thesis-pillars">
-          <div class="thesis-pillar">
-            <h4>Consulting &rarr; Product</h4>
-            <p>One-off advisory insights are formalized into modular, configurable products sold nationally.</p>
-          </div>
-          <div class="thesis-pillar">
-            <h4>Shared Data Lake</h4>
-            <p>Unified Supabase architecture powers content derivation, identity verification, and telemetry.</p>
-          </div>
-          <div class="thesis-pillar">
-            <h4>Self-First Validation</h4>
-            <p>We build systems for our own operational use, stress-test them, and then take them to market.</p>
-          </div>
-          <div class="thesis-pillar">
-            <h4>Regulatory Safe Harbor</h4>
-            <p>Compliance, auditability, and legal statutory alignment are baked into every venture on day one.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- DETAILED VENTURES LIST -->
-      <div style="display:flex;flex-direction:column;gap:2.5rem">
-        <!-- 1. PBC -->
-        <div class="venture-card" style="padding:3rem">
-          <div class="venture-header">
-            <div>
-              <span class="venture-badge lms">Live Venture &bull; Accredited LMS</span>
-              <h3 style="font-size:2rem;margin-top:0.75rem;margin-bottom:0.25rem">Purpose Built Compliance</h3>
-              <p class="subtitle" style="font-size:0.9rem">purposebuiltcompliance.com &bull; Next.js 16 / Supabase / Vercel</p>
-            </div>
-            <a href="https://purposebuiltcompliance.com" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size:0.75rem;padding:0.6rem 1.4rem">
-              Launch Site &rarr;
-            </a>
-          </div>
-          <p class="desc" style="font-size:1.05rem;max-width:80ch">
-            Purpose Built Compliance is an accredited regulatory education and continuing education (CE) platform. It provides mandatory training courses recognized by courts and state licensing boards across California, Texas, Florida, New York, and federal agencies.
+      <div class="cred-grid">
+        <div>
+          <div class="section-label">Public-Sector Credentials &amp; Capabilities</div>
+          <h2 class="section-title" id="credentials-heading">Twenty years of documented public-sector solution architecture.</h2>
+          <p class="section-intro" style="margin-bottom:1.5rem">
+            Kombra Group&#x27;s platforms and venture architecture draw directly on two decades of designing large-scale state and municipal technology systems across public health, housing, licensing, benefits recovery, grants management, and capital programs.
           </p>
-          <div class="venture-meta" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">
-            <div><strong>Active Regimes:</strong> California FEHA, Texas Family Code § 105.009, Florida CAM, FTC Safeguards</div>
-            <div><strong>Pedagogical Engine:</strong> 4D Bystander Model, BIFF Co-Parenting, Fiduciary Ethics</div>
-            <div><strong>Verification:</strong> Instant SHA-256 cryptographically verifiable PDF certificates</div>
+          <div class="cred-metrics" aria-label="Documented public-sector portfolio summary">
+            <div class="cred-metric">
+              <strong>7</strong>
+              <span>Anonymized case studies</span>
+            </div>
+            <div class="cred-metric">
+              <strong>1 / 6</strong>
+              <span>Delivered / Proposed designs</span>
+            </div>
+            <div class="cred-metric">
+              <strong>12</strong>
+              <span>Documented pursuits (5 won, 4 shortlisted)</span>
+            </div>
+          </div>
+          <div class="cred-pills" aria-label="Core technical capabilities">
+            <span class="cred-pill">Solution &amp; Integration Architecture</span>
+            <span class="cred-pill">Public Health &amp; Disease Surveillance</span>
+            <span class="cred-pill">Regulatory &amp; Licensing Systems</span>
+            <span class="cred-pill">Housing &amp; Mobile Field Inspections</span>
+            <span class="cred-pill">Grants &amp; Capital Program Delivery</span>
+            <span class="cred-pill">Government Cloud, Audit &amp; Security</span>
           </div>
         </div>
 
-        <!-- 2. HERITAGE -->
-        <div class="venture-card" style="padding:3rem">
-          <div class="venture-header">
-            <div>
-              <span class="venture-badge live">Live Venture &bull; Archival Platform</span>
-              <h3 style="font-size:2rem;margin-top:0.75rem;margin-bottom:0.25rem">Heritage Vault</h3>
-              <p class="subtitle" style="font-size:0.9rem">heritagevault.io &bull; Purpose Built Learning</p>
-            </div>
-            <a href="https://heritage-vault-kappa.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size:0.75rem;padding:0.6rem 1.4rem">
-              Launch Site &rarr;
-            </a>
-          </div>
-          <p class="desc" style="font-size:1.05rem;max-width:80ch">
-            Heritage Vault is a dedicated cultural storytelling, oral history, and family archival platform. It applies structured canonical question architecture to preserve generational wisdom, African diaspora narratives, and bilingual family heritage across continents.
+        <aside class="cred-panel" aria-label="Anonymized public-sector portfolio">
+          <h3>Read the sourced public-sector case studies</h3>
+          <p>
+            Every case study in founder Michelle Bangura&#x27;s portfolio traces to an underlying source document, clearly labels delivered work versus competitive proposed designs, and keeps client names, people, contract numbers, and bid prices anonymized.
           </p>
-          <div class="venture-meta" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">
-            <div><strong>Generational Map:</strong> Koroma-Bangura ancestral lineage (180+ people across 61 families)</div>
-            <div><strong>Media Archiving:</strong> Synchronized audio recordings, transcribed oral histories, fictive kin relations</div>
-            <div><strong>Youth Integration:</strong> Purpose Built Learning bilingual dilemma exploration for children</div>
-          </div>
-        </div>
-
-        <!-- 3. PRESS -->
-        <div class="venture-card" style="padding:3rem">
-          <div class="venture-header">
-            <div>
-              <span class="venture-badge live">Live Venture &bull; Publishing House</span>
-              <h3 style="font-size:2rem;margin-top:0.75rem;margin-bottom:0.25rem">Purpose Built Press</h3>
-              <p class="subtitle" style="font-size:0.9rem">purposebuiltpress.com &bull; Autonomous Publishing Pipeline</p>
-            </div>
-            <a href="https://www.purposebuiltpress.com" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size:0.75rem;padding:0.6rem 1.4rem">
-              Launch Site &rarr;
-            </a>
-          </div>
-          <p class="desc" style="font-size:1.05rem;max-width:80ch">
-            Purpose Built Press publishes structured self-knowledge tools, clinical reflection workbooks, and workforce enablement field guides. Every title is engineered not for passive reading, but to produce an actionable, signed personal deliverable.
-          </p>
-          <div class="venture-meta" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">
-            <div><strong>Catalog Volume:</strong> 1,200+ specialized non-fiction titles across 40+ human situations</div>
-            <div><strong>Enterprise Solutions:</strong> Workforce AI transition workbooks ($13&ndash;$25 per employee)</div>
-            <div><strong>Pipeline Automation:</strong> Markdown &bull; InDesign &bull; Print-on-demand &bull; Digital ePub</div>
-          </div>
-        </div>
-
-        <!-- 4. NAME IT FIRST -->
-        <div class="venture-card" style="padding:3rem">
-          <div class="venture-header">
-            <div>
-              <span class="venture-badge live">Live Venture &bull; Consumer Engine</span>
-              <h3 style="font-size:2rem;margin-top:0.75rem;margin-bottom:0.25rem">Name It First</h3>
-              <p class="subtitle" style="font-size:0.9rem">nameitfirst.com &bull; Conversational Discovery Engine</p>
-            </div>
-            <a href="https://nameitfirst.com" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size:0.75rem;padding:0.6rem 1.4rem">
-              Launch Site &rarr;
-            </a>
-          </div>
-          <p class="desc" style="font-size:1.05rem;max-width:80ch">
-            Name It First serves as the interactive consumer front door to the entire Kombra intellectual property library. Through empathetic conversational inquiry, it helps users precisely articulate their dilemma and matches them with exact developmental exercises.
-          </p>
-          <div class="venture-meta" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">
-            <div><strong>Core Mechanism:</strong> Multi-tiered situational assessment and diagnostic taxonomy</div>
-            <div><strong>Integration:</strong> Seamless fulfillment via Purpose Built Press and digital workspaces</div>
-            <div><strong>Audience:</strong> Individuals navigating career inflection, grief, co-parenting, and leadership</div>
-          </div>
-        </div>
+          <p class="cred-note">Source record: 1 delivered discovery &amp; design engagement, 6 proposed designs, 12-pursuit record (2018-2020), and 5 résumé-level programs.</p>
+          <a class="cred-link" href="https://michellebglobal.com/case-studies" target="_blank" rel="noopener noreferrer">View public-sector case studies on michellebglobal.com &rarr;</a>
+        </aside>
       </div>
     </div>
   </section>
@@ -980,7 +840,7 @@ footer{
 <div class="page" id="page-services">
   <section style="padding-top:120px">
     <div class="container">
-      <div class="section-label">Enterprise Architecture &amp; Advisory</div>
+      <div class="section-label">Public Sector &amp; Enterprise Advisory</div>
       <h2 class="section-title">Every business has operational friction. We eliminate it.</h2>
       <p class="section-intro">
         People first. Process second. Technology third. We diagnose the human and systemic bottlenecks underneath operational failures and design architectures that teams maintain long after we leave.
@@ -988,19 +848,17 @@ footer{
 
       <div class="service-grid">
         <div class="service-card" style="background:var(--navy-dark);color:#ffffff;border-color:var(--copper)">
-          <div class="service-tag" style="color:var(--copper-light)">Flagship Offering</div>
-          <h3 style="color:#ffffff">AI Enterprise Sales Diagnostic</h3>
+          <div class="service-tag" style="color:var(--copper-light)">Public Sector Flagship</div>
+          <h3 style="color:#ffffff">GovTech &amp; Public Sector Capture</h3>
           <p style="color:rgba(255,255,255,0.7)">
-            For AI platforms competing against entrenched legacy enterprise incumbents. A 6-week diagnostic resolving the specific conversion gaps in your sales architecture.
+            100% competitive shortlist rate across two firms. We architect proposals that win complex city, state, and federal bids.
           </p>
-          <ul class="service-list-items" style="color:rgba(255,255,255,0.85)">
-            <li style="color:#ffffff">Friction map &amp; competitive displacement playbook (40-60 pages)</li>
-            <li style="color:#ffffff">Discovery question bank (100+ diagnostic questions)</li>
-            <li style="color:#ffffff">8 competitive battlecards + objection scripts</li>
-            <li style="color:#ffffff">Conservative 69:1 ROI &bull; Payback on one additional closed deal</li>
+          <ul class="service-list-items">
+            <li style="color:#ffffff">RFP / RFI / RFQ technical response architecture</li>
+            <li style="color:#ffffff">Compliance mapping: FedRAMP, CJIS, HIPAA, SOC2</li>
+            <li style="color:#ffffff">Consortium &amp; subcontractor governance</li>
           </ul>
         </div>
-
         <div class="service-card">
           <div class="service-tag">High-Velocity Advisory</div>
           <h3>Deal Acceleration Sprint</h3>
@@ -1054,17 +912,19 @@ footer{
         </div>
 
         <div class="service-card">
-          <div class="service-tag">Government Capture</div>
-          <h3>GovTech &amp; Public Sector Capture</h3>
+          <div class="service-tag">Enterprise Sales</div>
+          <h3>AI Enterprise Sales Diagnostic</h3>
           <p>
-            100% competitive shortlist rate across two firms. We architect proposals that win complex city, state, and federal bids.
+            For AI platforms competing against entrenched legacy enterprise incumbents. A 6-week diagnostic resolving the specific conversion gaps in your sales architecture.
           </p>
           <ul class="service-list-items">
-            <li>RFP / RFI / RFQ technical response architecture</li>
-            <li>Compliance mapping: FedRAMP, CJIS, HIPAA, SOC2</li>
-            <li>Consortium &amp; subcontractor governance</li>
+            <li>Friction map &amp; competitive displacement playbook (40-60 pages)</li>
+            <li>Discovery question bank (100+ diagnostic questions)</li>
+            <li>8 competitive battlecards + objection scripts</li>
+            <li>Conservative 69:1 ROI &bull; Payback on one additional closed deal</li>
           </ul>
         </div>
+
       </div>
     </div>
   </section>
@@ -1079,7 +939,7 @@ footer{
       <div class="section-label">Proven Track Record</div>
       <h2 class="section-title">$500M+ in mission-critical programs architected and delivered.</h2>
       <p class="section-intro">
-        From rescuing multi-million dollar state government migrations to architecting high-frequency trading portals &mdash; we design systems that survive real-world scale.
+        Architecture, planning, competitive capture, delivery and rescue &mdash; across government, enterprise and international development.
       </p>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem">
@@ -1087,14 +947,14 @@ footer{
           <div class="service-tag">Public Sector &bull; $40M Program</div>
           <h3>Major Municipal Housing Authority</h3>
           <p>Modernized enterprise platform serving 400,000+ residents. Migrated legacy mainframe to cloud, streamlined tenant lifecycle intake, and automated federal HUD compliance reporting.</p>
-          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--copper);font-weight:600">Result: 40% reduction in maintenance cycle time &bull; Full federal audit readiness</div>
+          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--copper);font-weight:600">Result: Reduced maintenance cycle time &bull; Increased federal audit readiness</div>
         </div>
 
         <div class="service-card">
           <div class="service-tag">Elections &bull; State Government</div>
           <h3>State Board of Elections &mdash; Voter &amp; Finance Platform</h3>
           <p>Architected zero-trust voter registration platform, public campaign finance matching engine, automated fraud detection, and multi-factor identity verification.</p>
-          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--copper);font-weight:600">Result: 85% reduction in manual verification &bull; Complete audit trail</div>
+          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--copper);font-weight:600">Result: Reduced manual validation &bull; Enhanced public trust via auditability</div>
         </div>
 
         <div class="service-card">
@@ -1107,7 +967,7 @@ footer{
         <div class="service-card">
           <div class="service-tag">Fintech &bull; Regulated Assets</div>
           <h3>Precious Metals Institutional Brokerage</h3>
-          <p>High-reliability pricing engine, automated telephone call recording compliance, secure wealth analytics, and automated physical vault fulfillment.</p>
+          <p>High-reliability pricing engine, automated telephone call recording compliance, secure wealth analytics, and fulfillment automation.</p>
           <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--copper);font-weight:600">Result: 35% conversion lift &bull; 100% statutory regulatory compliance</div>
         </div>
 
@@ -1122,8 +982,16 @@ footer{
           <div class="service-tag">Healthcare &bull; Enterprise CRM</div>
           <h3>Global Health Insurance Conglomerate</h3>
           <p>Comprehensive audit of 50 disparate global Salesforce instances. Established master enterprise data architecture and consolidated integration roadmap.</p>
-          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--copper);font-weight:600">Result: Multi-million dollar licensing savings &bull; Unified customer record</div>
+          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--copper);font-weight:600">Result: Capability assessment &bull; Consolidation roadmap</div>
         </div>
+      </div>
+
+      <div class="cred-banner" aria-label="Full anonymized public-sector case studies">
+        <div>
+          <h3>Anonymized Public-Sector Case Studies &amp; Pursuit Record</h3>
+          <p>Review the complete source-backed portfolio &mdash; 7 anonymized public-sector case studies (1 delivered, 6 proposed designs), a 12-pursuit record (5 won, 4 shortlisted), and résumé-level programs &mdash; hosted on Michelle Bangura&#x27;s portfolio site.</p>
+        </div>
+        <a class="cred-link" href="https://michellebglobal.com/case-studies" target="_blank" rel="noopener noreferrer">Read full case studies &rarr;</a>
       </div>
     </div>
   </section>
@@ -1149,15 +1017,17 @@ footer{
           <div class="about-quote">
             "The Profit of Progress: Profitability is not the compromise of social impact &mdash; it is the engine that guarantees it lasts."
           </div>
-          <p>
-            Today, that same rigor powers our four active ventures: <strong>Purpose Built Compliance</strong> (accredited regulatory CE &amp; court LMS), <strong>Heritage Vault</strong> (diaspora oral history archive), <strong>Purpose Built Press</strong> (1,200+ clinical workbooks), and <strong>Name It First</strong> (consumer discovery &amp; inquiry).
-          </p>
+          <p>The venture studio builds products from what our consulting reveals. <a href="/ventures/">Read how the studio works &rarr;</a></p>
           <p>
             <strong>AI-Native Operations:</strong> We do not treat AI as a futuristic experiment. LLMs, generative pipelines, and autonomous agent loops are daily production tools in our derivation pipelines, compliance auditing, and software delivery.
           </p>
         </div>
 
         <div>
+          <figure class="ceo-card">
+            <img src="/headshots/04-capability-govcon.jpg" alt="Michelle Bangura, Founder and CEO of Kombra Group" width="864" height="1152" loading="lazy">
+            <figcaption><strong>Michelle Bangura</strong>Founder &amp; CEO, Kombra Group, Inc.</figcaption>
+          </figure>
           <div class="kombra-panel">
             <h4>The Meaning of "Kombra"</h4>
             <p>
@@ -1167,10 +1037,10 @@ footer{
               In systems architecture, Kombra represents the steward who carries complex human and organizational systems through chaos until they achieve durable, autonomous maturity.
             </p>
             <div class="kombra-badges">
-              <div class="kombra-badge-item">🏛️ Delaware C-Corporation</div>
-              <div class="kombra-badge-item">📜 SAM.gov Registered Entity</div>
-              <div class="kombra-badge-item">🛡️ Federal &amp; State Procurement Ready</div>
-              <div class="kombra-badge-item">👩🏾‍💼 Founded by Michelle Sterling Bangura</div>
+              <div class="kombra-badge-item">Delaware C-Corporation</div>
+              <div class="kombra-badge-item">SAM.gov Registered Entity</div>
+              <div class="kombra-badge-item">Federal &amp; State Procurement Ready</div>
+              <div class="kombra-badge-item">Founded by Michelle Bangura</div>
             </div>
           </div>
         </div>
@@ -1188,7 +1058,7 @@ footer{
       <div class="section-label">Initiate Conversation</div>
       <h2 class="section-title">Tell us what needs to be solved.</h2>
       <p class="section-intro">
-        Whether you require high-stakes enterprise systems consulting, fractional executive leadership, or want to partner with one of our ventures &mdash; we look forward to connecting.
+        Whether you require high-stakes enterprise systems consulting, fractional executive leadership, or want to discuss a partnership with the studio &mdash; we look forward to connecting.
       </p>
 
       <div class="contact-wrap">
@@ -1243,41 +1113,41 @@ footer{
   </section>
 </div>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
       <div class="footer-logo">kombra<span>group</span></div>
-      <p>Systems that work. Ventures that last. Enterprise architecture consulting practice and autonomous venture studio.</p>
+      <p>Systems that work. Public sector and enterprise systems architecture consulting.</p>
     </div>
 
     <div class="footer-col">
-      <h5>Live Ventures</h5>
+      <h5>Studio</h5>
       <ul>
-        <li><a href="https://purposebuiltcompliance.com" target="_blank" rel="noopener noreferrer">Purpose Built Compliance</a></li>
-        <li><a href="https://heritage-vault-kappa.vercel.app" target="_blank" rel="noopener noreferrer">Heritage Vault</a></li>
-        <li><a href="https://www.purposebuiltpress.com" target="_blank" rel="noopener noreferrer">Purpose Built Press</a></li>
-        <li><a href="https://nameitfirst.com" target="_blank" rel="noopener noreferrer">Name It First</a></li>
+        <li><a href="/ventures/">Venture studio</a></li>
       </ul>
+
     </div>
 
     <div class="footer-col">
       <h5>Studio &amp; Advisory</h5>
       <ul>
-        <li><a href="javascript:void(0)" onclick="showPage('services')">AI Sales Diagnostic</a></li>
-        <li><a href="javascript:void(0)" onclick="showPage('services')">Fractional COO / CTO</a></li>
-        <li><a href="javascript:void(0)" onclick="showPage('work')">Public Sector Modernization</a></li>
-        <li><a href="javascript:void(0)" onclick="showPage('work')">GovTech Capture</a></li>
+        <li><a href="#services" data-page="services">AI Sales Diagnostic</a></li>
+        <li><a href="#services" data-page="services">Fractional COO / CTO</a></li>
+        <li><a href="#work" data-page="work">Public Sector Modernization</a></li>
+        <li><a href="#work" data-page="work">GovTech Capture</a></li>
       </ul>
     </div>
 
     <div class="footer-col">
       <h5>Entity</h5>
       <ul>
-        <li><a href="javascript:void(0)" onclick="showPage('about')">About Kombra Group</a></li>
+        <li><a href="#about" data-page="about">About Kombra Group</a></li>
         <li><a href="https://michellebglobal.com" target="_blank" rel="noopener noreferrer">Michelle Bangura</a></li>
         <li><a href="https://linkedin.com/in/michellebangura" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
-        <li><a href="javascript:void(0)" onclick="showPage('contact')">Contact &amp; Inquiries</a></li>
+        <li><a href="#contact" data-page="contact">Contact &amp; Inquiries</a></li>
       </ul>
     </div>
   </div>
@@ -1287,55 +1157,18 @@ footer{
     <div>SAM.gov Registered &bull; Federal Procurement Ready</div>
   </div>
 </footer>
+<!-- Kombra Group family bar (source: /Users/mb/kombra-family-1030) -->
+<div class="kf-bar" style="--kf-bg:#0B1322;--kf-fg:#FBF9F5;--kf-muted:rgba(251,249,245,0.68);--kf-accent:#C67D3A;--kf-rule:rgba(251,249,245,0.14)">
+  <div class="kf-inner">
+    <a class="kf-mark" href="/" aria-label="Kombra Group home">kombra<span>group</span></a>
+    <span class="kf-line">Kombra Group, Inc. &middot; Public Sector &amp; Enterprise Architecture</span>
+    <nav class="kf-links" aria-label="Legal">
+      <a href="/legal/privacy.html">Privacy</a><a href="/legal/terms.html">Terms</a><a href="/legal/accessibility.html">Accessibility</a><a href="/legal/cookies.html">Cookies</a><a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</div>
 
-<script>
-function showPage(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  var target = document.getElementById('page-'+id);
-  if(target){
-    target.classList.add('active');
-  }
-  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
-  var n=document.getElementById('nav-'+id);
-  if(n) n.classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
 
-function toggleMenu(){
-  var l=document.querySelector('.nav-links');
-  var btn=document.querySelector('.menu-btn');
-  if(l.classList.contains('open')){
-    l.classList.remove('open');
-    l.style.display='none';
-    btn.classList.remove('open');
-  } else {
-    l.classList.add('open');
-    l.style.display='flex';
-    l.style.flexDirection='column';
-    l.style.position='absolute';
-    l.style.top='100%';
-    l.style.left='0';
-    l.style.right='0';
-    l.style.background='var(--navy-dark)';
-    l.style.padding='2rem';
-    l.style.gap='1.25rem';
-    l.style.boxShadow='0 12px 32px rgba(0,0,0,0.5)';
-    l.style.borderBottom='1px solid rgba(212,175,55,0.2)';
-    btn.classList.add('open');
-  }
-}
-
-document.querySelectorAll('.nav-links a').forEach(function(a){
-  a.addEventListener('click',function(){
-    if(window.innerWidth<900){
-      var l=document.querySelector('.nav-links');
-      var b=document.querySelector('.menu-btn');
-      l.classList.remove('open');
-      l.style.display='none';
-      b.classList.remove('open');
-    }
-  });
-});
-</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
