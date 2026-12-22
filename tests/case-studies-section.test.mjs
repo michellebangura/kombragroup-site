@@ -13,9 +13,9 @@ const credSection = credSectionMatch ? credSectionMatch[0] : '';
 test('Kombra Group homepage includes the public-sector credentials section', () => {
   assert.ok(credSection.length > 0, 'missing .cred-section in index.html');
   assert.match(credSection, /Public-Sector Credentials &amp; Capabilities/);
-  assert.match(credSection, /1 \/ 6/);
-  assert.match(credSection, /Delivered \/ Proposed designs/);
-  assert.match(credSection, /5 won, 4 shortlisted/);
+  // Her words 2026-12-17: "no outcome for the case study, the design the approach thats sufficient
+  // i dont need to volunteer it was never built". No delivered/proposed or won/lost counts.
+  assert.doesNotMatch(html, /proposed design|Delivered \/ Proposed|shortlisted\)|pursuit record/i);
 });
 
 test('credentials section and track record link to https://michellebglobal.com/case-studies', () => {
