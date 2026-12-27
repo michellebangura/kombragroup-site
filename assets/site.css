@@ -53,6 +53,7 @@ h3{font-family:var(--font-display);font-weight:600;font-size:25px;line-height:1.
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .card{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:24px}
 .card .label{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 4px}
+.card a{overflow-wrap:anywhere}
 .card a,.card span.v{font-size:18px;display:inline-flex;align-items:center;min-height:44px}
 .back{display:inline-flex;min-height:44px;align-items:center;font-weight:600}
 .lead a,.note a{display:inline-flex;align-items:center;min-height:44px}

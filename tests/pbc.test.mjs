@@ -21,3 +21,7 @@ test('no consulting offer, price or price sheet', () => {
     assert.equal(existsSync(new URL(`../${gone}`, import.meta.url)), false, gone);
   }
 });
+
+test('no figure or credential that has no record', () => {
+  for (const p of pages) assert.doesNotMatch(read(p), /\$500M|shortlist|400,000|69:1|52 countries|rescue rate|50 disparate|Accredited/i, p);
+});
