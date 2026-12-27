@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": { "deploymentEnabled": { "pbc-release-1227": false } },
   "headers": [
     {
       "source": "/(.*)",

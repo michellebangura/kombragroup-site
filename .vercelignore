@@ -9,3 +9,5 @@ scripts
 data
 LAUNCH_READINESS_1030.md
 .env*
+dist
+wrangler.jsonc

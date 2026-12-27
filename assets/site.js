@@ -1,9 +1,9 @@
-// Kombra Group homepage: hash routes (#home, #services, #work, #about, #contact). The venture studio is its own page at /ventures/.
+// Kombra Group homepage: hash routes (#home, #work, #about, #contact). The venture studio is its own page at /ventures/.
 // and the mobile menu. No inline handlers, so the Content-Security-Policy can stay script-src 'self'.
 (function () {
   var doc = document.documentElement;
   doc.classList.add('js');
-  var pages = ['home', 'services', 'work', 'about', 'contact'];
+  var pages = ['home', 'work', 'about', 'contact'];
   var links = document.getElementById('nav-links');
   var btn = document.querySelector('.menu-btn');
 

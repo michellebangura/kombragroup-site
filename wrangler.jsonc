@@ -1,0 +1,9 @@
+// kombragroup.com: static files on Cloudflare Workers. Release: scripts/release_files.sh && wrangler deploy
+// The custom domains (kombragroup.com, www) are attached in Cloudflare and are not managed here.
+{
+  "name": "kombragroup-site",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./dist" }
+}
