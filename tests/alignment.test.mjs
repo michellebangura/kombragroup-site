@@ -10,7 +10,7 @@ test('no unsourced totals, outcome lines or return claims', () => {
   for (const page of [home]) assert.doesNotMatch(page, /\$500M\+ (in|<)|>\$500M\+<|\$40M|400,000|Result:|69:1/);
 });
 
-test('founder links to the board and speaking pages', () => {
-  assert.match(home, /michellebglobal\.com\/boards/);
-  assert.match(home, /michellebglobal\.com\/speaking/);
+// 2026-12-27: this site goes out alone. The links return when michellebglobal.com/boards and /speaking are live.
+test('no link to the board and speaking pages until they are live', () => {
+  assert.doesNotMatch(home, /michellebglobal\.com\/(boards|speaking)/);
 });
